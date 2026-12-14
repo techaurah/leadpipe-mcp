@@ -8,18 +8,20 @@ on:
   workflow_dispatch:
 
 # Restrictive by default: read the code, nothing more at the top level.
-# security-events: write uploads the SARIF results to code scanning, and
-# id-token: write is required because publish_results: true posts the
-# findings to the repo Security tab via the Scorecard API (OIDC verified).
 permissions:
   contents: read
-  security-events: write
-  id-token: write
 
 jobs:
   analysis:
     name: Scorecard analysis
     runs-on: ubuntu-latest
+    # security-events: write uploads the SARIF results to code scanning, and
+    # id-token: write is required because publish_results: true posts the
+    # findings to the repo Security tab via the Scorecard API (OIDC verified).
+    permissions:
+      contents: read
+      security-events: write
+      id-token: write
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
